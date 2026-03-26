@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المواعيد — SAMS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main{padding:20px 0;}
+    h2{text-align:center;margin-bottom:18px;color:var(--text);}
+    table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.5);}
+    th,td{padding:12px 14px;text-align:center;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.08);}
+    th{background:rgba(13,110,253,0.2);font-weight:600;}
+    tr:last-child td{border-bottom:none;}
+    .btn-return{display:inline-block;margin:16px 0;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;text-decoration:none;font-weight:700;text-align:center;}
+    @media(max-width:768px){
+      th,td{padding:10px 6px;font-size:0.9rem;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-mark">S</div>
+        <div class="brand-text">
+          <div class="title">S A M S</div>
+          <div class="subtitle">المواعيد</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="book.html">حجز ميعاد</a></li>
+          <li><a href="appointments.html" class="active">عرض المواعيد</a></li>
+          <li><a href="donations.html">التبرعات</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>مواعيد العيادة</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>التخصص</th>
+          <th>الأيام</th>
+          <th>الوقت</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>باطنة</td><td>السبت - الإثنين - الأربعاء</td><td>5 مساء - 7 مساء</td></tr>
+        <tr><td>أسنان</td><td>الأحد - الثلاثاء - الخميس</td><td>4 مساء - 10 مساء</td></tr>
+        <tr><td>جلدية</td><td>السبت - الثلاثاء</td><td>5 مساء - 7 مساء</td></tr>
+        <tr><td>عظام</td><td>الإثنين - الخميس</td><td>6 مساء - 8 مساء</td></tr>
+        <tr><td>أطفال</td><td>الأحد - الأربعاء</td><td>3 مساء - 6 مساء</td></tr>
+        <tr><td>امراض نفسية و عقلية</td><td>الثلاثاء - الجمعة</td><td>4 مساء - 7 مساء</td></tr>
+        <tr><td>نساء وتوليد</td><td>الإثنين - الأربعاء - الجمعة</td><td>5 مساء - 8 مساء</td></tr>
+        <tr><td>رمد</td><td>الأحد - الثلاثاء</td><td>4 مساء - 7 مساء</td></tr>
+        <tr><td>أنف وأذن وحنجرة</td><td>السبت - الخميس</td><td>5 مساء - 8 مساء</td></tr>
+        <tr><td>علاج طبيعي</td><td>الأحد - الأربعاء</td><td>3 مساء - 6 مساء</td></tr>
+      </tbody>
+    </table>
+
+    <a href="index.html" class="btn-return">الرجوع للصفحة الرئيسية</a>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

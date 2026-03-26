@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* نفس الخلفية الشفافة بنسبة 40% عشان تليق مع باقي الصفحات */
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                url('Gemini_Generated_Image_ncr9jgncr9jgncr9.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    width: 700px;
+    height: 450px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+/* WELCOME BOX */
+.welcome-box {
+    background: #062769;
+    color: #fff;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    border-radius: 50px 0 50px 0;
+    transition: 0.6s;
+}
+
+.welcome-box.hidden {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+/* FORM BOX */
+.form-box{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: #062769;
+}
+
+.form-box input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.form-box button{
+    width: 84%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #2066a3;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.form-box button:hover {
+    background: #2066a3;
+}
+
+#forget-btn {
+    white-space: nowrap;
+    background: transparent;
+    border: 1px solid#2066a3 ;
+    border-radius: 5px;
+    color: #2066a3;
+    padding: 5px 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: 0.3s;
+}
+
+#forget-btn:hover {
+    background: #2066a3;
+    color: #fff;
+}
+
+.social-login {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-login button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: bold;
+    background: #fff;
+}
+
+/* PATIENT/DOCTOR BOX */
+#role-box {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #062769;
+    color: #f2f3f9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0 50px 0 50px;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: 0.6s;
+}
+
+#role-question {
+    display: none; 
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #062769;
+    font-size: 20px;
+    width: 50%;
+    text-align: center;
+    z-index: 10; 
+}
+
+#role-box.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+#role-box h2 {
+    margin-bottom: 20px;
+}
+
+#role-box button {
+    padding: 12px 25px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #fff;
+    color: #2066a3;
+    transition: 0.3s;
+}
+
+#role-box button.active {
+    background-color: #09064a; 
+    color: #fff;    
+}
+
+#role-box button:hover {
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- WELCOME BOX -->
+    <div class="welcome-box" id="welcomeBox">
+        <h2>Hello, Welcome to<br> S A M S!</h2>
+        <p style="margin-top: 30px;">Don't have an account?</p>
+        <button id="registerBtn">Register</button>
+    </div>
+
+    <!-- FORM BOX -->
+    <div class="form-box">
+        <h2>Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button id="loginBtn">Login</button>
+        <button id="forget-btn">forgot-password?</button>
+        <div class="social-login">
+            <button>G</button>
+            <button>F</button>
+        </div>
+    </div>
+
+    <h2 id="role-question">Are you a Patient or a Doctor?</h2>
+
+    <!-- ROLE BOX -->
+    <div id="role-box">
+        <h2>Choose Role</h2>
+        <button>Patient</button>
+        <button>Doctor</button>
+    </div>
+</div>
+
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const roleQuestion = document.getElementById("role-question");
+const welcomeBox = document.getElementById("welcomeBox");
+const roleBox = document.getElementById("role-box");
+const registerBtn = document.getElementById("registerBtn");
+
+loginBtn.addEventListener("click", () => {
+    const username = document.querySelector(".form-box input[type='text']").value;
+    const password = document.querySelector(".form-box input[type='password']").value;
+
+    if(username === "tota" && password === "1234") {
+        welcomeBox.classList.add("hidden"); 
+        roleBox.classList.add("show");      
+        roleQuestion.style.display= "block"; 
+    } else {
+        alert("اسم المستخدم أو كلمة المرور خطأ!");
+    }
+});
+
+registerBtn.addEventListener("click", () => {
+    window.location.href = "register.html"; 
+});
+
+const patientBtn = document.querySelector("#role-box button:nth-child(2)"); 
+const doctorBtn = document.querySelector("#role-box button:nth-child(3)");  
+
+patientBtn.addEventListener("click", () => {
+    window.location.href = "index.html"; 
+});
+
+doctorBtn.addEventListener("click", () => {
+    window.location.href = "doctor.html"; 
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAMS — حجز ميعاد</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main{padding:20px 0;}
+    h2{text-align:center;color:var(--text);margin-bottom:18px;}
+
+    .booking-form{max-width:600px;margin:0 auto;background:var(--panel);padding:22px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.6);}
+    .booking-form label{display:block;margin-top:12px;color:var(--text);font-weight:600;}
+    .booking-form input, .booking-form select, .booking-form textarea{
+      width:100%;padding:10px;border-radius:10px;margin-top:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--text);
+    }
+    .booking-form select option{color:#000;} /* النص داخل الاختيارات واضح */
+    .action-btn{margin-top:16px;display:block;width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;cursor:pointer;}
+    .modal-message{display:none;text-align:center;color:var(--accent);font-weight:700;margin-top:12px;}
+    @media(max-width:600px){.booking-form{padding:16px;}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-mark">S</div>
+        <div class="brand-text">
+          <div class="title">S A M S</div>
+          <div class="subtitle">حجز ميعاد</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="book.html" class="active">حجز ميعاد</a></li>
+          <li><a href="appointments.html">عرض المواعيد</a></li>
+          <li><a href="donations.html"> التبرعات</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>احجز معادك</h2>
+    <form class="booking-form" id="bookingForm">
+      <label for="bName">الاسم الكامل</label>
+      <input type="text" id="bName" placeholder="ادخلي اسمك" required>
+
+      <label for="bPhone">رقم الهاتف</label>
+      <input type="tel" id="bPhone" placeholder="ادخلي رقم الهاتف" required>
+
+      <label for="bSpecialty">التخصص</label>
+      <select id="bSpecialty" required>
+        <option value="">اختر التخصص</option>
+        <option>باطنة</option>
+        <option>أسنان</option>
+        <option>جلدية</option>
+        <option>عظام</option>
+        <option>أطفال</option>
+        <option>امراض نفسية و عقلية</option>
+        <option>نساء وتوليد</option>
+        <option>رمد</option>
+        <option>أنف وأذن وحنجرة</option>
+        <option>علاج طبيعي</option>
+      </select>
+
+      <label for="bDate">اليوم</label>
+      <input type="date" id="bDate" required
+             style="width:100%;padding:10px;border-radius:10px;margin-top:6px;
+                    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+                    color:var(--text)">
+
+      <label for="bTime">الوقت</label>
+      <input type="time" id="bTime" required
+             style="width:100%;padding:10px;border-radius:10px;margin-top:6px;
+                    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+                    color:var(--text)">
+
+      <label for="bType">نوع الكشف</label>
+      <select id="bType" required>
+        <option value="">اختر نوع الكشف</option>
+        <option>استشارة أولية</option>
+        <option>متابعة</option>
+        <option>علاج</option>
+        <option>كشف منزلي</option>
+      </select>
+
+      <button type="submit" class="action-btn">تأكيد الحجز</button>
+      <div class="modal-message" id="successMessage">شكراً! تم تسجيل الحجز بنجاح.</div>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

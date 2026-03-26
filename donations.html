@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الحجوزات والتبرعات المتكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --crl-100: #FFFFFF;
+            --crl-200: #DFDFDF;
+            --crl-300: #F7F7FF;
+            --crl-400: #EFEFEF;
+            --crl-500: #7D8587;
+            --crl-600: #2066a3;
+            --primary: #2066a3;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            /* ألوان البارات الملونة */
+            --new-booking: #28a745;
+            --complete-booking: #9C27B0;
+            --donation: #E91E63;
+            --withdrawal: #FF9800;
+            --cancel: #F44336;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* هدي ضفنا صورة الخلفية مع طبقة تفتيح عشان الكلام يبان */
+            background: linear-gradient(rgba(247, 247, 255, 0.8), rgba(227, 242, 253, 0.8)), 
+                        url('family-happiness-generation-home-people-260nw-295062152.jpg') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            background: var(--crl-100);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(94, 101, 254, 0.15);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== TABS HEADER ===== */
+        .tabs-header {
+            display: flex;
+            background: linear-gradient(135deg, var(--crl-600), #2066a3);
+            color: var(--crl-100);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px 10px;
+            border: none;
+            background: none;
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: rgba(255,255,255,0.2);
+            color: var(--crl-100);
+        }
+
+        /* ===== TAB CONTENT ===== */
+        .tab-content {
+            display: none;
+            padding: 40px 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--crl-600), #2066a3);
+            color: var(--crl-100);
+            padding: 40px 30px;
+            text-align: center;
+            margin: -40px -30px 40px -30px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-section {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #2C3E50;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--crl-400);
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            background: var(--crl-100);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--crl-600);
+            box-shadow: 0 0 0 4px rgba(94, 101, 254, 0.1);
+        }
+
+        /* ===== AMOUNT BUTTONS ===== */
+        .amount-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .amount-btn {
+            padding: 16px;
+            background: var(--crl-400);
+            border: 2px solid var(--crl-400);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .amount-btn:hover, .amount-btn.active {
+            background: var(--crl-600);
+            color: var(--crl-100);
+            border-color: var(--crl-600);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAYMENT METHODS ===== */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(1fr, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .payment-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: var(--crl-100);
+        }
+
+        .payment-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .payment-btn:hover::before {
+            left: 100%;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .insta-pay { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .visa-card { background: linear-gradient(135deg, #1a1f71, #1434a1); }
+        .vodafone-cash { background: linear-gradient(135deg, #f3127d, #e10b6a); }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--success), #218838);
+            color: var(--crl-100);
+            border: none;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(40, 167, 69, 0.4);
+        }
+
+        /* ===== BOOKING DETAILS ===== */
+        .booking-details {
+            background: var(--crl-400);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .booking-details h3 {
+            color: #2C3E50;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== PAYMENT CONFIG ===== */
+        .payment-config {
+            display: none;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .payment-config.active {
+            display: block;
+        }
+
+        .config-group {
+            margin-bottom: 16px;
+        }
+
+        .config-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .config-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--crl-400);
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== TRANSACTIONS PANEL ===== */
+        .transactions-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 380px;
+            max-height: 80vh;
+            background: var(--crl-100);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(-100%);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .transactions-panel.active {
+            transform: translateX(0);
+        }
+
+        .transactions-header {
+            background: linear-gradient(135deg, var(--crl-600), #3F4EF8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .transactions-list {
+            padding: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            background: var(--crl-400);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transaction-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .bar-new-booking { background: var(--new-booking); box-shadow: 0 0 20px rgba(40,167,69,0.5); }
+        .bar-complete-booking { background: var(--complete-booking); box-shadow: 0 0 20px rgba(156,39,176,0.5); }
+        .bar-donation { background: var(--donation); box-shadow: 0 0 20px rgba(233,30,99,0.5); }
+        .bar-withdrawal { background: var(--withdrawal); box-shadow: 0 0 20px rgba(255,152,0,0.5); }
+        .bar-cancel { background: var(--cancel); box-shadow: 0 0 20px rgba(244,67,54,0.5); }
+
+        .transaction-id {
+            font-weight: 700;
+            color: var(--crl-600);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .transaction-details {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* ===== SUCCESS MODAL ===== */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40,167,69,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-modal h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .form-section { padding: 30px 20px; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .transactions-panel {
+                left: 0;
+                right: 0;
+                margin: 0 20px;
+                width: auto;
+                transform: translateY(-100%);
+            }
+            .transactions-panel.active { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== إعدادات الدفع ===== -->
+    <div class="payment-config active">
+        <h3 style="text-align:center;margin-bottom:20px;color:#2C3E50;">⚙️ إعدادات الروابط</h3>
+        <div class="config-group">
+            <label>رابط إنستا باي</label>
+            <input type="url" id="instaPayUrl" placeholder="https://instapay.com.eg/qr?..." value="https://instapay.com.eg/qr?your-ipa-here">
+        </div>
+        <div class="config-group">
+            <label>رابط فيزا بنكية</label>
+            <input type="url" id="visaUrl" placeholder="https://your-visa-gateway.com/pay" value="https://your-visa-gateway.com/pay">
+        </div>
+        <div class="config-group">
+            <label>رابط فوري</label>
+            <input type="url" id="vodafoneUrl" placeholder="https://web.vodafone.com.eg/vodafone-cash" value="https://web.vodafone.com.eg/vodafone-cash">
+        </div>
+        <button onclick="hideConfig()" class="submit-btn" style="margin-top:16px;font-size:1rem;">موافق ✓</button>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div class="main-container">
+        <div class="tabs-header">
+            <button type="button" class="tab-btn active" onclick="switchTab('booking')">استكمال الحجز</button>
+            <button type="button" class="tab-btn" onclick="switchTab('donation')">التبرعات</button>
+        </div>
+
+        <!-- استكمال الحجز -->
+        <div id="booking" class="tab-content active">
+            <div class="header">
+                <h1>استكمال الحجز</h1>
+                <p>أكمل حجزك بأمان تام</p>
+            </div>
+            <div class="form-section">
+                <div class="booking-details">
+                    <h3>تفاصيل الحجز</h3>
+                    <div class="detail-row"><span>رقم الحجز:</span><strong>BOOK-2025-001</strong></div>
+                    <div class="detail-row"><span>التاريخ:</span><strong>15/12/2025</strong></div>
+                    <div class="detail-row"><span>المبلغ:</span><strong>250 ج.م</strong></div>
+                </div>
+                
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="bookingName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="bookingPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="bookingEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البطاقة الوطنية</label>
+                        <input type="text" id="bookingId" placeholder="12 رقم" required>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <button type="button" class="payment-btn insta-pay" onclick="payInsta('booking')">
+                            💳 إنستا باي
+                        </button>
+                        <button type="button" class="payment-btn visa-card" onclick="payVisa('booking')">
+                            🪪 فيزا بنكية
+                        </button>
+                        <button type="button" class="payment-btn vodafone-cash" onclick="payVodafone('booking')">
+                            📱 فوري
+                        </button>
+                    </div>
+                    <button type="submit" class="submit-btn">تأكيد الحجز و الدفع</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- التبرعات -->
+        <div id="donation" class="tab-content">
+            <div class="header">
+                <h1>ادعم عملنا</h1>
+                <p>تبرعك يساعدنا في تقديم خدمات أفضل</p>
+            </div>
+            <div class="form-section">
+                <form id="donationForm">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="donationName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="donationPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="donationEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البطاقة الوطنية</label>
+                        <input type="text" id="donationId" placeholder="12 رقم" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المبلغ</label>
+                        <div class="amount-buttons">
+                            <div class="amount-btn" data-amount="50">50 ج.م</div>
+                            <div class="amount-btn" data-amount="100">100 ج.م</div>
+                            <div class="amount-btn active" data-amount="250">250 ج.م</div>
+                            <div class="amount-btn" data-amount="500">500 ج.م</div>
+                        </div>
+                        <input type="number" id="customAmount" placeholder="مبلغ مخصص (حد أدنى 10 ج.م)">
+                    </div>
+                    <div class="form-group">
+                        <label>ملاحظات (اختياري)</label>
+                        <textarea id="donationNotes" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <button type="button" class="payment-btn insta-pay" onclick="payInsta('donation')">
+                            💳 إنستا باي
+                        </button>
+                        <button type="button" class="payment-btn visa-card" onclick="payVisa('donation')">
+                            🪪 فيزا بنكية
+                        </button>
+                        <button type="button" class="payment-btn vodafone-cash" onclick="payVodafone('donation')">
+                            📱 فوري
+                        </button>
+                    </div>
+                    <button type="submit" class="submit-btn">تبرع الآن</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TRANSACTIONS PANEL ===== -->
+    <div class="transactions-panel" id="transactionsPanel">
+        <div class="transactions-header">
+            <button class="close-panel" onclick="toggleTransactions()">✕</button>
+            <h3>سجل المعاملات</h3>
+            <p id="transactionCount">0 معاملات</p>
+        </div>
+        <div class="transactions-list" id="transactionsList"></div>
+    </div>
+
+    <!-- ===== SUCCESS MODAL ===== -->
+    <div class="success-modal" id="successModal">
+        <h2>✅ تمت العملية بنجاح</h2>
+        <div id="successDetails" class="transaction-details"></div>
+        <button onclick="closeSuccess()" class="submit-btn" style="margin-top:20px;">عرض السجل</button>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let configVisible = true;
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let transactionCounter = parseInt(localStorage.getItem('transactionCounter')) || 1000;
+
+        // ===== INIT =====
+        renderTransactions();
+
+        // ===== CONFIG FUNCTIONS =====
+        function hideConfig() {
+            document.querySelector('.payment-config').classList.remove('active');
+            configVisible = false;
+        }
+
+        function getPaymentUrl(type) {
+            if (type === 'insta') return document.getElementById('instaPayUrl').value;
+            if (type === 'visa') return document.getElementById('visaUrl').value;
+            if (type === 'vodafone') return document.getElementById('vodafoneUrl').value;
+        }
+
+        // ===== TAB FUNCTIONS =====
+        function switchTab(tabName) {
+            if (configVisible) {
+                alert('يرجى حفظ إعدادات الروابط أولاً ✓');
+                return;
+            }
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ===== AMOUNT BUTTONS =====
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('customAmount').value = btn.dataset.amount;
+            });
+        });
+
+        // ===== TRANSACTION FUNCTIONS =====
+        function addTransaction(type, paymentMethod, barType = 'complete-booking') {
+            const now = new Date();
+            const timestamp = now.toLocaleString('ar-EG');
+            const txnId = `TXN-${String(transactionCounter++).padStart(4, '0')}`;
+            
+            let clientData, amount;
+            if (type === 'booking') {
+                clientData = {
+                    name: document.getElementById('bookingName').value,
+                    phone: document.getElementById('bookingPhone').value,
+                    email: document.getElementById('bookingEmail').value,
+                    id: document.getElementById('bookingId').value,
+                    bookingId: 'BOOK-2025-001'
+                };
+                amount = '250 ج.م';
+            } else {
+                clientData = {
+                    name: document.getElementById('donationName').value,
+                    phone: document.getElementById('donationPhone').value,
+                    email: document.getElementById('donationEmail').value,
+                    id: document.getElementById('donationId').value
+                };
+                amount = document.getElementById('customAmount').value || '250 ج.م';
+            }
+
+            const transaction = {
+                id: txnId,
+                type: type === 'booking' ? 'حجز' : 'تبرع',
+                paymentMethod,
+                amount,
+                client: clientData,
+                timestamp,
+                status: 'مكتملة ✅',
+                barType: barType
+            };
+
+            transactions.unshift(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('transactionCounter', transactionCounter);
+            
+            showSuccessModal(transaction);
+            renderTransactions();
+        }
+
+        function renderTransactions() {
+            const list = document.getElementById('transactionsList');
+            if (transactions.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:var(--crl-500);">لا توجد معاملات</p>';
+                updateTransactionCount();
+                return;
+            }
+            
+            list.innerHTML = transactions.map(txn => {
+                let barClass = '', barLabel = '';
+                switch(txn.barType) {
+                    case 'new-booking': barClass = 'bar-new-booking'; barLabel = '🟢 حجز جديد'; break;
+                    case 'complete-booking': barClass = 'bar-complete-booking'; barLabel = '🟣 استكمال حجز'; break;
+                    case 'donation': barClass = 'bar-donation'; barLabel = '🩷 تبرع'; break;
+                    case 'withdrawal': barClass = 'bar-withdrawal'; barLabel = '🟠 سحب'; break;
+                    case 'cancel': barClass = 'bar-cancel'; barLabel = '🔴 إلغاء'; break;
+                    default: barClass = 'bar-complete-booking';
+                }
+                
+                return `
+                    <div class="transaction-item">
+                        <div class="transaction-bar ${barClass}"></div>
+                        <div class="transaction-id">${txn.id} ${barLabel}</div>
+                        <div class="detail-row"><span>النوع:</span><strong>${txn.type}</strong></div>
+                        <div class="detail-row"><span>طريقة الدفع:</span><strong>${txn.paymentMethod}</strong></div>
+                        <div class="detail-row"><span>المبلغ:</span><strong>${txn.amount}</strong></div>
+                        <div class="detail-row"><span>الاسم:</span><strong>${txn.client.name}</strong></div>
+                        <div class="detail-row"><span>الهاتف:</span><strong>${txn.client.phone}</strong></div>
+                        <div class="transaction-details">
+                            <div class="detail-row"><span>البريد:</span><strong>${txn.client.email}</strong></div>
+                            <div class="detail-row"><span>البطاقة:</span><strong>${txn.client.id}</strong></div>
+                            ${txn.client.bookingId ? `<div class="detail-row"><span>رقم الحجز:</span><strong>${txn.client.bookingId}</strong></div>` : ''}
+                            <div class="detail-row"><span>الوقت:</span><strong>${txn.timestamp}</strong></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            updateTransactionCount();
+        }
+
+        function updateTransactionCount() {
+            document.getElementById('transactionCount').textContent = `${transactions.length} معاملات`;
+        }
+
+        // ===== PAYMENT FUNCTIONS =====
+        function payInsta(type) {
+            if (configVisible) { alert('احفظ الإعدادات أولاً ✓'); return; }
+            const url = getPaymentUrl('insta');
+            if (url && url !== 'https://instapay.com.eg/qr?your-ipa-here') {
+                window.open(url, '_blank');
+                setTimeout(() => addTransaction(type, 'إنستا باي', type === 'booking' ? 'complete-booking' : 'donation'), 2000);
+            } else {
+                alert('يرجى إعداد رابط إنستا باي أولاً');
+            }
+        }
+
+        function payVisa(type) {
+            if (configVisible) { alert('احفظ الإعدادات أولاً ✓'); return; }
+            const url = getPaymentUrl('visa');
+            if (url && url !== 'https://your-visa-gateway.com/pay') {
+                window.open(url, '_blank');
+                setTimeout(() => addTransaction(type, 'فيزا بنكية', type === 'booking' ? 'complete-booking' : 'donation'), 2000);
+            } else {
+                alert('يرجى إعداد رابط الفيزا أولاً');
+            }
+        }
+
+        function payVodafone(type) {
+            if (configVisible) { alert('احفظ الإعدادات أولاً ✓'); return; }
+            const url = getPaymentUrl('vodafone');
+            if (url && url !== 'https://web.vodafone.com.eg/vodafone-cash') {
+                window.open(url, '_blank');
+                setTimeout(() => addTransaction(type, 'فوري', type === 'booking' ? 'complete-booking' : 'donation'), 2000);
+            } else {
+                alert('يرجى إعداد رابط فوري أولاً');
+            }
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function showSuccessModal(transaction) {
+            const details = `
+                <div class="detail-row"><span>رقم المعاملة:</span><strong>${transaction.id}</strong></div>
+                <div class="detail-row"><span>النوع:</span><strong>${transaction.type}</strong></div>
+                <div class="detail-row"><span>المبلغ:</span><strong>${transaction.amount}</strong></div>
+                <div class="detail-row"><span>الاسم:</span><strong>${transaction.client.name}</strong></div>
+                <div class="detail-row"><span>الهاتف:</span><strong>${transaction.client.phone}</strong></div>
+                <div class="detail-row"><span>البطاقة:</span><strong>${transaction.client.id}</strong></div>
+                <div class="detail-row"><span>الوقت:</span><strong>${transaction.timestamp}</strong></div>
+            `;
+            document.getElementById('successDetails').innerHTML = details;
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function closeSuccess() {
+            document.getElementById('successModal').classList.remove('active');
+            toggleTransactions();
+        }
+
+        function toggleTransactions() {
+            document.getElementById('transactionsPanel').classList.toggle('active');
+        }
+
+        // ===== FORM SUBMISSIONS =====
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (configVisible) { alert('احفظ إعدادات الدفع أولاً ✓'); return; }
+            alert('تم حفظ بيانات الحجز! اختر طريقة الدفع.');
+        });
+
+        document.getElementById('donationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (configVisible) { alert('احفظ إعدادات الدفع أولاً ✓'); return; }
+            alert('تم حفظ بيانات التبرع! اختر طريقة الدفع.');
+        });
+    </script>
+</body>
+</html>

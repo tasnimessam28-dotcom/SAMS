@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Page</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* ده كود الخلفية اللي استخدمناه في الصفحة الرئيسية عشان التصميم كله يبقى لايق على بعضه */
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                url('Gemini_Generated_Image_ncr9jgncr9jgncr9.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    width: 700px;
+    height: 500px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-box {
+    background: #062769;
+    color: #fff;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    border-radius: 50px 0 50px 0;
+}
+
+.welcome-box h2 {
+    margin-bottom: 20px;
+}
+
+.welcome-box button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    color:#2066a3 ;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.form-box{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: #062769;
+}
+
+.form-box input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.form-box button{
+    width: 84%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #2066a3;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.form-box button:hover {
+    background: #09064a;
+}
+
+#login-btn {
+    background: transparent;
+    border: 1px solid #2066a3;
+    color: #2066a3;
+    text-decoration: underline;
+}
+
+#login-btn:hover {
+    background: #2066a3;
+    color: #fff;
+}
+
+/* ROLE BOX */
+#role-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background:#2066a3 ;
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 10;
+}
+
+#role-box h2 {
+    margin-bottom: 20px;
+}
+
+#role-box button {
+    padding: 10px 25px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #fff;
+    color: #6c63ff;
+    width: 150px;
+}
+
+#role-box button:hover {
+    background: #ddd;
+}
+
+.error-msg {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="welcome-box">
+        <h2>Welcome!</h2>
+        <p>Already have an account?</p>
+        <button id="loginPageBtn">Login</button>
+    </div>
+
+    <div class="form-box">
+        <h2>Register</h2>
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button id="registerBtn">Register</button>
+        <button id="login-btn">Go to Login</button>
+        <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div id="role-box">
+        <h2>تم التسجيل بنجاح! اختر :</h2>
+        <button id="patientBtn">Patient</button>
+        <button id="doctorBtn">Doctor</button>
+    </div>
+</div>
+
+<script>
+const registerBtn = document.getElementById("registerBtn");
+const loginPageBtn = document.getElementById("loginPageBtn");
+const loginBtn = document.getElementById("login-btn");
+const roleBox = document.getElementById("role-box");
+const patientBtn = document.getElementById("patientBtn");
+const doctorBtn = document.getElementById("doctorBtn");
+const errorMsg = document.getElementById("errorMsg");
+
+registerBtn.addEventListener("click", () => {
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(fullName === "" || email === "" || password === "" || confirmPassword === "") {
+        errorMsg.textContent = "جميع الحقول مطلوبة!";
+        return;
+    }
+
+    if(password !== confirmPassword) {
+        errorMsg.textContent = "كلمة المرور وتأكيدها غير متطابقين!";
+        return;
+    }
+
+    errorMsg.textContent = "";
+    roleBox.style.display = "flex";
+});
+
+loginPageBtn.addEventListener("click", () => {
+    window.location.href = "login.html"; 
+});
+
+loginBtn.addEventListener("click", () => {
+    window.location.href = "login.html"; 
+});
+
+patientBtn.addEventListener("click", () => {
+    window.location.href = "index.html"; 
+});
+
+doctorBtn.addEventListener("click", () => {
+    window.location.href = "doctor.html"; 
+});
+</script>
+
+</body>
+</html>

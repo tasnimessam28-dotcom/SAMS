@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرض معلومات الطبيب</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', 'Tahoma', sans-serif; /* استخدمي Cairo عشان يليق على التصميم العربي */
+    margin: 0;
+    padding: 0;
+    color: #333;
+    padding-top: 40px;
+    min-height: 100vh;
+    /* كود الخلفية */
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), 
+                url('Gemini_Generated_Image.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+    background: rgb(253, 246, 246); /* خلفية بيضاء شفافة عشان الصورة تبان من وراها */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px); /* حركة صياعة بتعمل تغبيش للصورة ورا البوكس */
+}
+/* ===== Header Link ===== */
+.header-link {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2066a3;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.header-link:hover {
+    background: #faf7f5;
+}
+
+.header-link.active {
+    background: #2066a3;
+    color: #fff;
+}
+
+/* ===== Content ===== */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+    background: #f9f9f8;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+    text-align: center;
+    color: #2066a3;
+    margin-bottom: 25px;
+    font-size: 28px;
+    border-bottom: 2px solid rgba(32, 102, 163, 0.3);
+    padding-bottom: 10px;
+}
+
+/* ===== Doctor Image ===== */
+.doc-img {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.doc-img img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2066a3;
+}
+
+/* ===== Info ===== */
+.doc-info {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    display: flex;
+}
+
+.doc-info span:first-child {
+    font-weight: 700;
+    color: #2066a3;
+    min-width: 140px;
+    text-align: right;
+    padding-left: 10px;
+}
+
+.doc-info span:last-child {
+    color: #333;
+}
+
+.back-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 10px;
+    background: #2066a3;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.back-btn:hover {
+    background: #184c7a;
+}
+</style>
+</head>
+<body>
+
+<a href="doctor.html" class="header-link active">بيانات الطبيب</a>
+
+<div class="container">
+    <h2>معلومات الطبيب</h2>
+
+    <div class="doc-img">
+        <img src="doctor.jpg" alt="صورة الطبيب" id="docImage">
+    </div>
+
+    <div class="doc-info"><span>الاسم:</span> <span id="docName"></span></div>
+    <div class="doc-info"><span>التخصص:</span> <span id="docSpecialty"></span></div>
+    <div class="doc-info"><span>مدة الانتظار:</span> <span id="docWait"></span></div>
+    <div class="doc-info"><span>سعر الكشف:</span> <span id="docPrice"></span></div>
+    <div class="doc-info"><span>الأيام المتاحة:</span> <span id="docDays"></span></div>
+    <div class="doc-info"><span>المواعيد المتاحة:</span> <span id="docTimes"></span></div>
+    <div class="doc-info"><span>معلومات عن الطبيب:</span> <span id="docInfo"></span></div>
+    <div class="doc-info"><span>التصنيف الطبي:</span> <span id="docRate"></span></div>
+
+    <a href="login.html" class="back-btn">الرجوع للصفحة الرئيسية</a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+});
+</script>
+
+</body>
+</html>

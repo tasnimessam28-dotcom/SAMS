@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بيانات الطبيب</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    color: #333;
+    /* تأكدي إن الأقواس والفاصلة المنقوطة في الآخر موجودين */
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                url('Gemini_Generated_Image_4m8sdj4m8sdj4m8s.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.form-box{
+    width:90%;
+    max-width:600px;
+    margin:auto;
+    margin-top:90px;
+    background:#f9f7f5;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#17416c;
+    font-size:26px;
+}
+
+label{
+    display:block;
+    font-weight:700;
+    margin-top:18px;
+    margin-bottom:7px;
+    font-size:17px;
+    color:#17416c;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #cfd9ee;
+    background:#f7f9fd;
+    color:#000;
+    margin-bottom:10px;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+}
+
+.btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #3b90eb; /* الدرجة السماوية الفاتحة */
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #17416c; /* إطار منقط بلون كحلي */
+    background: #f1f5ff; /* خلفية لبني فاتح جداً */
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #17416c; /* لون الخط كحلي عشان يظهر */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.saved-message{
+    display:none;
+    text-align:center;
+    margin-top:15px;
+    color:green;
+    font-weight:700;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>تسجيل بيانات الطبيب</h2>
+
+    <label>اسم الطبيب</label>
+    <input type="text" id="docName">
+
+    <label>التخصص</label>
+    <select id="docSpecialty">
+        <option value="">اختر التخصص</option>
+        <option>باطنة</option>
+        <option>أطفال</option>
+        <option>جلدية</option>
+        <option>أسنان</option>
+        <option>عظام</option>
+        <option>علاج طبيعى</option>
+        <option>نساء وتوليد</option>
+        <option>امراض نفسية و عقلية</option>
+        <option>رمد</option>
+        <option>أنف وأذن وحنجرة</option>
+    </select>
+
+    <label>مدة الانتظار</label>
+    <input type="text" id="docWait">
+
+    <label>سعر الكشف</label>
+    <input type="text" id="docPrice">
+
+    <label>الأيام المتاحة</label>
+    <textarea id="docDays" rows="2"></textarea>
+
+    <label>المواعيد المتاحة</label>
+    <textarea id="docTimes" rows="2"></textarea>
+
+    <label>التصنيف الطبي</label>
+    <select id="docRank">
+        <option value="">اختر التصنيف</option>
+        <option>أستاذ</option>
+        <option>أستاذ مساعد</option>
+        <option>دكتور / أخصائي</option>
+        <option>مقيم</option>
+        <option>متدرب / مساعد طبيب</option>
+    </select>
+
+    <label>معلومات عن الطبيب</label>
+    <textarea id="docInfo" rows="4"></textarea>
+
+    <label>صورة الطبيب</label>
+    <input type="file" accept="image/*">
+
+    <label>إضافات أخرى</label>
+    <div id="extraFields">
+        <textarea rows="2"></textarea>
+    </div>
+
+    <button class="add-btn" onclick="addField()">+ إضافة حقل</button>
+
+    <button class="btn" onclick="saveDoctor()">حفظ البيانات</button>
+
+    <div class="saved-message" id="savedMsg">✔ تم حفظ البيانات بنجاح</div>
+</div>
+
+<script>
+function addField(){
+    const t = document.createElement("textarea");
+    t.rows = 2;
+    document.getElementById("extraFields").appendChild(t);
+}
+
+function saveDoctor(){
+    document.getElementById("savedMsg").style.display = "block";
+    setTimeout(()=>{
+        window.location.href = "doctor_dashboard.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
